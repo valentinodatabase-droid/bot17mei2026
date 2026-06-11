@@ -1,5 +1,6 @@
 import discord
 import os
+import random
 from discord.ext import commands
 
 TOKEN = os.getenv("TOKEN")
@@ -67,6 +68,34 @@ async def on_voice_state_update(member, before, after):
 @bot.event
 async def on_command_error(ctx, error):
     if isinstance(error, commands.CommandNotFound):
-        await ctx.send("Bawel lu banyak minta")
+        responses = [
+            "Bawel lu banyak minta",
+            "Apa si",
+            "Gajelas lu",
+            "Pap dulu dong",
+            "Lu ngetik apaan dah",
+            "Command apaan tuh",
+            "Botnya belum bisa",
+            "Saya tidak paham bahasa alien",
+            "Balen",
+            "Dih",
+            "Y",
+            "Lah",
+            "Terus?",
+            "Terus kenapa",
+            "Males ah",
+            "Ogah",
+            "Ngadi-ngadi",
+            "Nanya mulu",
+            "Kepo amat",
+            "Hmm",
+            "Sok tau",
+            "Yaudah si",
+            "Emang boleh?",
+            "Coba lagi ntar",
+            "Mimpi kali"
+        ]
+
+        await ctx.send(random.choice(responses))
 
 bot.run(TOKEN)
